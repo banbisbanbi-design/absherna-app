@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أبشرنا</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#e8f2ed,#f8faf9);
+color:#173c30;
+text-align:center;
+}
+header{
+background:linear-gradient(135deg,#087b52,#064b39);
+color:white;
+padding:22px;
+}
+main{padding:20px}
+button{
+width:100%;
+padding:16px;
+margin:9px 0;
+border:0;
+border-radius:12px;
+background:#087b52;
+color:white;
+font-size:18px;
+}
+input{
+padding:13px;
+margin:10px;
+width:85%;
+border:1px solid #bbb;
+border-radius:9px;
+}
+.page{display:none}
+.service{
+background:white;
+border-radius:13px;
+padding:18px;
+margin:12px 0;
+border:1px solid #dce8e1;
+box-shadow:0 4px 12px #00000010;
+}
+.logo{
+color:#087b52;
+font-weight:bold;
+font-size:24px;
+margin:15px;
+}
+.identity-card{
+background:white;
+padding:16px;
+border-radius:20px;
+border:2px solid #b9d9c9;
+box-shadow:0 8px 25px #00000018;
+margin-top:20px;
+}
+.card-brand{
+text-align:right;
+font-size:20px;
+font-weight:bold;
+color:#087b52;
+margin-bottom:12px;
+}
+#photoPreview{
+width:100%;
+max-height:420px;
+object-fit:contain;
+display:none;
+border-radius:10px;
+background:#f5f5f5;
+}
+.demo-note{
+color:#777;
+font-size:13px;
+}
+</style></head>
+<body>
+<header>
+<h1>أبشرنا</h1>
+<p>خدماتك بين يديك</p>
+</header>
+
+<main id="login" class="page" style="display:block">
+<h2>تسجيل الدخول</h2>
+<input id="username" placeholder="اسم المستخدم">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="showRoles()">دخول</button>
+</main>
+
+<main id="roles" class="page">
+<h2>اختر نوع المستخدم</h2>
+<button onclick="openServices('مواطن')">مواطن</button>
+<button onclick="openServices('مقيم')">مقيم</button>
+<button onclick="openServices('زائر')">زائر</button>
+</main>
+
+<main id="services" class="page">
+<h2 id="welcome"></h2>
+<div class="service" onclick="openIdentity('الهوية الوطنية')">
+<h3>الهوية الوطنية</h3>
+<p>معاينة صورة الهوية المختارة</p>
+</div>
+<div class="service" onclick="openIdentity('هوية مقيم')">
+<h3>هوية مقيم</h3>
+<p>معاينة صورة الهوية المختارة</p>
+</div>
+<div class="service"><h3>الجوازات</h3></div>
+<div class="service"><h3>المرور</h3></div>
+<div class="service"><h3>الأحوال المدنية</h3></div>
+<div class="service"><h3>الخدمات العامة</h3></div>
+<button onclick="showRoles()">رجوع</button>
+</main><main id="identity" class="page">
+<div class="logo">أبشرنا</div>
+<h2 id="identityTitle"></h2>
+<p>اختر صورة من هاتفك لعرضها</p>
+
+<input type="file" accept="image/*" id="photoInput" onchange="showPhoto(event)">
+
+<div class="identity-card" id="identityCard" style="display:none">
+<div class="card-brand">أبشرنا</div>
+<img id="photoPreview" alt="معاينة الصورة المختارة">
+<p class="demo-note">معاينة تجريبية للصورة المختارة وليست وثيقة رسمية</p>
+</div>
+
+<button onclick="backServices()">رجوع للخدمات</button>
+</main>
+
+<script>
+function hideAll(){
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+}
+
+function showRoles(){
+hideAll();
+document.getElementById('roles').style.display='block';
+}
+
+function openServices(type){
+hideAll();
+document.getElementById('services').style.display='block';
+document.getElementById('welcome').innerText='مرحباً بك: '+type;
+}
+
+function openIdentity(title){
+hideAll();
+document.getElementById('identity').style.display='block';
+document.getElementById('identityTitle').innerText=title;
+document.getElementById('identityCard').style.display='none';
+document.getElementById('photoInput').value='';
+}
+
+function showPhoto(event){
+const file=event.target.files[0];
+if(file){
+const preview=document.getElementById('photoPreview');
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+document.getElementById('identityCard').style.display='block';
+}
+}
+
+function backServices(){
+hideAll();
+document.getElementById('services').style.display='block';
+}
+</script>
+</body>
+</html>

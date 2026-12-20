@@ -19,10 +19,13 @@ jobs:
           java-version: 21
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Sync Android
         run: npx cap sync android
+
+      - name: Verify Capacitor Android
+        run: test -d node_modules/@capacitor/android/capacitor
 
       - name: Build APK
         run: |

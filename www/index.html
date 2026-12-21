@@ -1,173 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#087b52">
 <title>أبشرنا</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial;
-background:linear-gradient(135deg,#e8f2ed,#f8faf9);
-color:#173c30;
-text-align:center;
-}
-header{
-background:linear-gradient(135deg,#087b52,#064b39);
-color:white;
-padding:22px;
-}
-main{padding:20px}
-button{
-width:100%;
-padding:16px;
-margin:9px 0;
-border:0;
-border-radius:12px;
-background:#087b52;
-color:white;
-font-size:18px;
-}
-input{
-padding:13px;
-margin:10px;
-width:85%;
-border:1px solid #bbb;
-border-radius:9px;
-}
+body{margin:0;background:#f3f7f5;color:#183c30;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:linear-gradient(140deg,#087b52,#064b39);color:white;padding:22px 18px 30px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:55px;height:55px;object-fit:contain;background:white;border-radius:12px;padding:4px}
+.top h1{font-size:25px;margin:0}
+.top p{margin:5px 0 0;font-size:13px;color:#d9eee5}
+.welcome{margin-top:24px;font-size:22px;font-weight:bold}
+.sub{font-size:14px;color:#e0f2e9;margin-top:7px}
+main{padding:17px;max-width:650px;margin:auto}
 .page{display:none}
-.service{
-background:white;
-border-radius:13px;
-padding:18px;
-margin:12px 0;
-border:1px solid #dce8e1;
-box-shadow:0 4px 12px #00000010;
+.page.active{display:block}
+.section-title{font-size:18px;margin:22px 0 12px}
+.search{width:100%;padding:15px;border:1px solid #dce8e1;border-radius:13px;font-size:15px;background:white;outline:none}
+.search:focus{border-color:#087b52}
+.roles,.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.role,.service,.panel{background:white;border:1px solid #e0ebe5;border-radius:16px;padding:17px;box-shadow:0 3px 12px #173c3010}
+.role{text-align:center;cursor:pointer}
+.role .emoji{font-size:30px}
+.role h3{margin:10px 0 5px;font-size:16px}
+.role p,.service p{font-size:12px;color:#77877f;margin:5px 0 0}
+.service{cursor:pointer;min-height:120px}
+.service-icon{
+ width:54px;
+ height:54px;
+ border-radius:15px;
+ background:#e4f2ea;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:10px;
 }
-.logo{
-color:#087b52;
-font-weight:bold;
-font-size:24px;
-margin:15px;
+.service-icon svg{
+ width:29px;
+ height:29px;
+ fill:none;
+ stroke:#087b52;
+ stroke-width:1.7;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
-.identity-card{
-background:white;
-padding:16px;
-border-radius:20px;
-border:2px solid #b9d9c9;
-box-shadow:0 8px 25px #00000018;
-margin-top:20px;
-}
-.card-brand{
-text-align:right;
-font-size:20px;
-font-weight:bold;
-color:#087b52;
-margin-bottom:12px;
-}
-#photoPreview{
-width:100%;
-max-height:420px;
-object-fit:contain;
-display:none;
-border-radius:10px;
-background:#f5f5f5;
-}
-.demo-note{
-color:#777;
-font-size:13px;
-}
-</style></head>
+.service:active,.role:active{transform:scale(.98)}
+.service .emoji{font-size:27px}
+.service h3{font-size:15px;margin:12px 0 5px}
+.hero{background:#e0f1e8;border:1px solid #c6e3d3;padding:18px;border-radius:17px;display:flex;justify-content:space-between;align-items:center}
+.hero strong{font-size:17px;color:#087b52}
+.hero p{font-size:12px;color:#526e60;margin-bottom:0}
+.hero span{font-size:38px}
+button{border:0;border-radius:12px;background:#087b52;color:white;padding:14px 18px;font-size:15px;cursor:pointer}
+button.secondary{background:#e5f2eb;color:#087b52}
+button.full{width:100%;margin-top:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2eae5;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav{border:0;background:white;color:#77877f;font-size:11px;padding:5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav span{font-size:21px}
+.nav.active{color:#087b52;font-weight:bold}
+.notice{background:white;padding:15px;border-radius:13px;margin:10px 0;border:1px solid #e0ebe5}
+.notice small{color:#87948d}
+input[type=file]{width:100%;padding:12px;background:white;border-radius:12px}
+#photoPreview{width:100%;max-height:350px;object-fit:contain;display:none;margin-top:15px;border-radius:12px}
+.detail{background:white;padding:20px;border-radius:16px;margin-top:15px}
+.muted{font-size:13px;color:#78877f;line-height:1.8}
+footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
+</style>
+</head>
 <body>
+
 <header>
-<h1>أبشرنا</h1>
-<p>خدماتك بين يديك</p>
+ <div class="top">
+  <img src="images/absherna-logo.png" alt="شعار أبشرنا">
+  <div><h1>أبشرنا</h1><p>خدماتك بين يديك</p></div>
+ </div>
+ <div class="welcome" id="welcome">أهلاً بك في أبشرنا</div>
+ <div class="sub">منصة خدمات رقمية تجريبية مستقلة</div>
 </header>
 
-<main id="login" class="page" style="display:block">
-<img src="images/absherna-logo.png" style="position:absolute;top:8px;right:8px;width:65px;height:65px;object-fit:contain;background:white;border-radius:8px;padding:3px;">
-<h2>تسجيل الدخول</h2>
-<input id="username" placeholder="اسم المستخدم">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button onclick="showRoles()">دخول</button>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div><strong>مرحباً بك في أبشرنا</strong><p>اكتشف خدماتك بسهولة من مكان واحد</p></div>
+  <span>🌿</span>
+ </div>
+
+ <h2 class="section-title">اختر نوع المستخدم</h2>
+ <div class="roles">
+  <div class="role" onclick="chooseRole('مواطن')"><div class="emoji">👤</div><h3>مواطن</h3><p>خدمات المواطن التجريبية</p></div>
+  <div class="role" onclick="chooseRole('مقيم')"><div class="emoji">🪪</div><h3>مقيم</h3><p>خدمات المقيمين التجريبية</p></div>
+  <div class="role" onclick="chooseRole('زائر')"><div class="emoji">🧳</div><h3>زائر</h3><p>خدمات الزوار التجريبية</p></div>
+  <div class="role" onclick="chooseRole('غير محدد')"><div class="emoji">🌐</div><h3>استكشاف</h3><p>تصفح جميع الأقسام</p></div>
+ </div>
+
+ <h2 class="section-title">الخدمات الرئيسية</h2>
+ <input class="search" id="searchHome" placeholder="🔍 ابحث عن خدمة..." oninput="searchServices(this.value)">
+ <div class="grid" id="serviceGrid"></div>
+</section>
+
+<section id="servicesPage" class="page">
+ <h2 class="section-title">جميع الخدمات</h2>
+ <input class="search" placeholder="🔍 ابحث عن خدمة..." oninput="searchServices(this.value)">
+ <div class="grid" id="allGrid"></div>
+</section>
+
+<section id="detailPage" class="page">
+ <button class="secondary" onclick="goBack()">← رجوع</button>
+ <div class="detail">
+  <div style="font-size:42px" id="detailIcon">📋</div>
+  <h2 id="detailTitle"></h2>
+  <p class="muted" id="detailDescription"></p>
+  <p class="muted">هذه خدمة تجريبية ضمن تطبيق أبشرنا المستقل. لا تمثل معاملة حكومية ولا تنفذ طلباً رسمياً.</p>
+  <button class="full" onclick="showDemoMessage()">بدء الخدمة التجريبية</button>
+  <p id="demoResult" class="muted"></p>
+ </div>
+</section>
+
+<section id="identityPage" class="page">
+ <h2 class="section-title">معاينة الهوية التجريبية</h2>
+ <p class="muted">يمكنك اختيار صورة من هاتفك لمعاينتها محلياً. لا ترفع وثائق رسمية أو بيانات حساسة.</p>
+ <input type="file" id="photoInput" accept="image/*" onchange="showPhoto(event)">
+ <img id="photoPreview" alt="معاينة الصورة">
+ <p class="muted">الصورة للمعاينة فقط وليست هوية رسمية أو إثبات شخصية.</p>
+ <button class="secondary full" onclick="clearPhoto()">حذف الصورة من المعاينة</button>
+</section>
+
+<section id="notificationsPage" class="page">
+ <h2 class="section-title">الإشعارات</h2>
+ <div class="notice">🌿 مرحباً بك في أبشرنا.<br><small>إشعار ترحيبي تجريبي</small></div>
+ <div class="notice">📢 نعمل على إضافة المزيد من الخدمات.<br><small>إشعار من التطبيق</small></div>
+</section>
+
+<section id="profilePage" class="page">
+ <h2 class="section-title">الملف الشخصي</h2>
+ <div class="panel">
+  <div style="font-size:38px">👤</div>
+  <h3 id="profileRole">زائر أبشرنا</h3>
+  <p class="muted">حساب تجريبي محلي، لا يرتبط بأي حساب حكومي.</p>
+  <button class="secondary full" onclick="changeRole()">تغيير نوع المستخدم</button>
+ </div>
+ <h3 class="section-title">عن أبشرنا</h3>
+ <div class="panel">
+  <p class="muted">أبشرنا تطبيق مستقل تجريبي لتنظيم وعرض الخدمات الرقمية. ليس تابعاً لمنصة أبشر الحكومية.</p>
+  <p class="muted">الإصدار 2.0 – نسخة تجريبية</p>
+ </div>
+</section>
+<footer>أبشرنا © 2026 – منصة مستقلة تجريبية</footer>
 </main>
 
-<h2>اختر نوع المستخدم</h2>
-<button onclick="openServices('مواطن')">مواطن</button>
-<button onclick="openServices('مقيم')">مقيم</button>
-<button onclick="openServices('زائر')">زائر</button>
-</main>
-
-<main id="services" class="page">
-<h2 id="welcome"></h2>
-<div class="service" onclick="openIdentity('الهوية الوطنية')">
-<h3>الهوية الوطنية</h3>
-<p>معاينة صورة الهوية المختارة</p>
-</div>
-<div class="service" onclick="openIdentity('هوية مقيم')">
-<h3>هوية مقيم</h3>
-<p>معاينة صورة الهوية المختارة</p>
-</div>
-<div class="service"><h3>الجوازات</h3></div>
-<div class="service"><h3>المرور</h3></div>
-<div class="service"><h3>الأحوال المدنية</h3></div>
-<div class="service"><h3>الخدمات العامة</h3></div>
-<button onclick="showRoles()">رجوع</button>
-</main><main id="identity" class="page">
-<div class="logo">أبشرنا</div>
-<h2 id="identityTitle"></h2>
-<p>اختر صورة من هاتفك لعرضها</p>
-
-<input type="file" accept="image/*" id="photoInput" onchange="showPhoto(event)">
-
-<div class="identity-card" id="identityCard" style="display:none">
-<div class="card-brand">أبشرنا</div>
-<img id="photoPreview" alt="معاينة الصورة المختارة">
-<p class="demo-note">معاينة تجريبية للصورة المختارة وليست وثيقة رسمية</p>
-</div>
-
-<button onclick="backServices()">رجوع للخدمات</button>
-</main>
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="navigate('home',this)"><span>🏠</span>الرئيسية</button>
+ <button class="nav" data-page="servicesPage" onclick="navigate('servicesPage',this)"><span>▦</span>الخدمات</button>
+ <button class="nav" data-page="notificationsPage" onclick="navigate('notificationsPage',this)"><span>🔔</span>الإشعارات</button>
+ <button class="nav" data-page="profilePage" onclick="navigate('profilePage',this)"><span>👤</span>حسابي</button>
+</nav>
 
 <script>
-function hideAll(){
-document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+const icons={
+ id:`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 15c1-2 5-2 6 0M15 9h3M15 13h3"/></svg>`,
+ person:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg>`,
+ passport:`<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="4"/><path d="M8 11h8M12 7v8"/></svg>`,
+ car:`<svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6v6h-3v-2H6v2H3zM5 13h14M7 16h.01M17 16h.01"/></svg>`,
+ file:`<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>`,
+ calendar:`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg>`,
+ search:`<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>`,
+ building:`<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1M14 10h1M9 14h1M14 14h1M10 21v-4h4v4"/></svg>`,
+ help:`<svg viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H5l-2 2v-6a8 8 0 1 1 18-4z"/><path d="M9 9a3 3 0 0 1 6 1c0 2-3 2-3 4M12 17h.01"/></svg>`,
+ bell:`<svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>`
+};
+
+const services=[
+ {name:'الهوية الوطنية',icon:'id',desc:'معاينة نموذج تجريبي للهوية الوطنية.'},
+ {name:'هوية مقيم',icon:'person',desc:'قسم تجريبي لمعاينة هوية مقيم.'},
+ {name:'الجوازات',icon:'passport',desc:'استعراض معلومات وخدمات الجوازات.'},
+ {name:'المرور',icon:'car',desc:'قسم تجريبي لخدمات المركبات والمرور.'},
+ {name:'الأحوال المدنية',icon:'file',desc:'قسم تجريبي لخدمات الأحوال المدنية.'},
+ {name:'المواعيد',icon:'calendar',desc:'استعراض نموذج تجريبي للمواعيد.'},
+ {name:'الاستعلامات',icon:'search',desc:'قسم للاستعلامات التجريبية.'},
+ {name:'الخدمات العامة',icon:'building',desc:'مجموعة من الخدمات العامة التجريبية.'},
+ {name:'الدعم والمساعدة',icon:'help',desc:'معلومات المساعدة والتواصل التجريبي.'},
+ {name:'التنبيهات',icon:'bell',desc:'عرض التنبيهات والإشعارات التجريبية.'}
+];
+let currentRole='غير محدد';
+let previousPage='home';
+
+
+function renderServices(target,list){
+ const el=document.getElementById(target);
+ el.innerHTML='';
+ list.forEach((s)=>{
+  const card=document.createElement('div');
+  card.className='service';
+  card.innerHTML=`
+   <div class="service-icon">
+    ${icons[s.icon] || icons.building}
+   </div>
+   <h3></h3>
+   <p></p>
+  `;
+  card.querySelector('h3').textContent=s.name;
+  card.querySelector('p').textContent=s.desc;
+  card.onclick=()=>openService(s);
+  el.appendChild(card);
+ });
 }
 
-function showRoles(){
-hideAll();
-document.getElementById('roles').style.display='block';
+function navigate(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ previousPage=id;
+ window.scrollTo(0,0);
 }
 
-function openServices(type){
-hideAll();
-document.getElementById('services').style.display='block';
-document.getElementById('welcome').innerText='مرحباً بك: '+type;
+function chooseRole(role){
+ currentRole=role;
+ document.getElementById('welcome').textContent='أهلاً بك: '+role;
+ document.getElementById('profileRole').textContent=role;
+ navigate('servicesPage',document.querySelector('[data-page="servicesPage"]'));
 }
 
-function openIdentity(title){
-hideAll();
-document.getElementById('identity').style.display='block';
-document.getElementById('identityTitle').innerText=title;
-document.getElementById('identityCard').style.display='none';
-document.getElementById('photoInput').value='';
+function changeRole(){
+ navigate('home',document.querySelector('[data-page="home"]'));
+}
+
+function openService(s){
+ if(s.name==='الهوية الوطنية'||s.name==='هوية مقيم'){
+  previousPage='servicesPage';
+  navigate('identityPage',null);
+  return;
+ }
+ document.getElementById('detailIcon').textContent=s.icon;
+ document.getElementById('detailTitle').textContent=s.name;
+ document.getElementById('detailDescription').textContent=s.desc;
+ document.getElementById('demoResult').textContent='';
+ previousPage=document.querySelector('.page.active').id;
+ navigate('detailPage',null);
+}
+
+function goBack(){
+ navigate(previousPage,null);
+}
+
+function showDemoMessage(){
+ document.getElementById('demoResult').textContent='تم فتح القسم التجريبي بنجاح. لا توجد معاملة حكومية فعلية.';
+}
+
+function searchServices(value){
+ const filtered=services.filter(s=>s.name.includes(value.trim())||s.desc.includes(value.trim()));
+ renderServices('serviceGrid',filtered);
+ renderServices('allGrid',filtered);
 }
 
 function showPhoto(event){
-const file=event.target.files[0];
-if(file){
-const preview=document.getElementById('photoPreview');
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
-document.getElementById('identityCard').style.display='block';
-}
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/'))return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=document.getElementById('photoPreview');
+  img.src=reader.result;
+  img.style.display='block';
+ };
+ reader.readAsDataURL(file);
 }
 
-function backServices(){
-hideAll();
-document.getElementById('services').style.display='block';
+function clearPhoto(){
+ document.getElementById('photoInput').value='';
+ const img=document.getElementById('photoPreview');
+ img.removeAttribute('src');
+ img.style.display='none';
 }
+
+renderServices('serviceGrid',services.slice(0,6));
+renderServices('allGrid',services);
 </script>
 </body>
 </html>

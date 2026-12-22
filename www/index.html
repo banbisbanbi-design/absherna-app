@@ -48,6 +48,26 @@ main{padding:17px;max-width:650px;margin:auto}
  stroke-linecap:round;
  stroke-linejoin:round;
 }
+.role-icon svg,.nav-icon svg,.profile-icon svg,.notice-icon svg{
+ width:29px;
+ height:29px;
+ fill:none;
+ stroke:#087b52;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.role-icon{
+ width:58px;
+ height:58px;
+ margin:auto;
+ border-radius:16px;
+ background:#e4f2ea;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
 .service:active,.role:active{transform:scale(.98)}
 .service .emoji{font-size:27px}
 .service h3{font-size:15px;margin:12px 0 5px}
@@ -69,49 +89,72 @@ input[type=file]{width:100%;padding:12px;background:white;border-radius:12px}
 .detail{background:white;padding:20px;border-radius:16px;margin-top:15px}
 .muted{font-size:13px;color:#78877f;line-height:1.8}
 footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
+
+.login-screen{position:fixed;inset:0;background:#f3f7f5;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.login-card{width:100%;max-width:420px;background:white;border:1px solid #e0ebe5;border-radius:22px;padding:25px;box-shadow:0 8px 30px #173c3012;text-align:center}
+.login-logo{width:90px;height:90px;object-fit:contain;margin-bottom:12px}
+.login-card h2{color:#087b52;margin:8px 0}
+.login-card p{color:#78877f;font-size:13px;line-height:1.7}
+.login-card input{width:100%;padding:15px;margin-top:12px;border:1px solid #dce8e1;border-radius:12px;font-size:16px;outline:none}
+.login-card input:focus{border-color:#087b52}
+.login-card button{width:100%;margin-top:14px}
+.login-switch{background:transparent!important;color:#087b52!important}
+.login-error{color:#b42318!important;min-height:20px}
+body.locked{padding-bottom:0}
+
 </style>
 </head>
 <body>
+
+<div id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <img class="login-logo" src="images/absherna-logo.png" alt="أبشرنا">
+  <h2 id="loginTitle">مرحباً بك في أبشرنا</h2>
+  <p id="loginDescription">أنشئ حسابك المحلي للبدء</p>
+  <input id="loginUsername" type="text" autocomplete="username" placeholder="اسم المستخدم">
+  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+  <button id="loginSubmit" onclick="handleLogin()">إنشاء حساب</button>
+  <button id="loginSwitch" class="login-switch" onclick="toggleLoginMode()">لدي حساب بالفعل — تسجيل الدخول</button>
+  <p id="loginError" class="login-error"></p>
+  <p>حساب محلي تجريبي مستقل، لا يرتبط بأي جهة حكومية.</p>
+ </div>
+</div>
+
 
 <header>
  <div class="top">
   <img src="images/absherna-logo.png" alt="شعار أبشرنا">
   <div><h1>أبشرنا</h1><p>خدماتك بين يديك</p></div>
  </div>
- <div class="welcome" id="welcome">أهلاً بك في أبشرنا</div>
+ <div class="welcome" id="welcome">مرحباً فيك في أبشر</div>
  <div class="sub">منصة خدمات رقمية تجريبية مستقلة</div>
 </header>
 
 <main>
 <section id="home" class="page active">
- <div class="hero">
-  <div><strong>مرحباً بك في أبشرنا</strong><p>اكتشف خدماتك بسهولة من مكان واحد</p></div>
-  <span>🌿</span>
- </div>
-
  <h2 class="section-title">اختر نوع المستخدم</h2>
  <div class="roles">
-  <div class="role" onclick="chooseRole('مواطن')"><div class="emoji">👤</div><h3>مواطن</h3><p>خدمات المواطن التجريبية</p></div>
-  <div class="role" onclick="chooseRole('مقيم')"><div class="emoji">🪪</div><h3>مقيم</h3><p>خدمات المقيمين التجريبية</p></div>
-  <div class="role" onclick="chooseRole('زائر')"><div class="emoji">🧳</div><h3>زائر</h3><p>خدمات الزوار التجريبية</p></div>
-  <div class="role" onclick="chooseRole('غير محدد')"><div class="emoji">🌐</div><h3>استكشاف</h3><p>تصفح جميع الأقسام</p></div>
+  <div class="role" onclick="chooseRole('مواطن')"><div class="role-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></div><h3>مواطن</h3><p>خدمات المواطن التجريبية</p></div>
+  <div class="role" onclick="chooseRole('مقيم')"><div class="role-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 15c1-2 5-2 6 0M15 9h3M15 13h3"/></svg></div><h3>مقيم</h3><p>خدمات المقيمين التجريبية</p></div>
+  <div class="role" onclick="chooseRole('زائر')"><div class="role-icon"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V4h6v3M9 11v6M15 11v6"/></svg></div><h3>زائر</h3><p>خدمات الزوار التجريبية</p></div>
+  <div class="role" onclick="chooseRole('غير محدد')"><div class="role-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><h3>استكشاف</h3><p>تصفح جميع الأقسام</p></div>
  </div>
 
  <h2 class="section-title">الخدمات الرئيسية</h2>
- <input class="search" id="searchHome" placeholder="🔍 ابحث عن خدمة..." oninput="searchServices(this.value)">
+ <input class="search" id="searchHome" placeholder="ابحث عن خدمة..." oninput="searchServices(this.value)">
  <div class="grid" id="serviceGrid"></div>
 </section>
 
 <section id="servicesPage" class="page">
  <h2 class="section-title">جميع الخدمات</h2>
- <input class="search" placeholder="🔍 ابحث عن خدمة..." oninput="searchServices(this.value)">
+ <input class="search" placeholder="ابحث عن خدمة..." oninput="searchServices(this.value)">
  <div class="grid" id="allGrid"></div>
 </section>
 
 <section id="detailPage" class="page">
  <button class="secondary" onclick="goBack()">← رجوع</button>
  <div class="detail">
-  <div style="font-size:42px" id="detailIcon">📋</div>
+  <div class="service-icon" id="detailIcon"></div>
   <h2 id="detailTitle"></h2>
   <p class="muted" id="detailDescription"></p>
   <p class="muted">هذه خدمة تجريبية ضمن تطبيق أبشرنا المستقل. لا تمثل معاملة حكومية ولا تنفذ طلباً رسمياً.</p>
@@ -131,17 +174,18 @@ footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
 
 <section id="notificationsPage" class="page">
  <h2 class="section-title">الإشعارات</h2>
- <div class="notice">🌿 مرحباً بك في أبشرنا.<br><small>إشعار ترحيبي تجريبي</small></div>
- <div class="notice">📢 نعمل على إضافة المزيد من الخدمات.<br><small>إشعار من التطبيق</small></div>
+ <div class="notice"><span class="notice-icon">✓</span> مرحباً بك في أبشرنا.<br><small>إشعار ترحيبي تجريبي</small></div>
+ <div class="notice"><span class="notice-icon">i</span> نعمل على إضافة المزيد من الخدمات.<br><small>إشعار من التطبيق</small></div>
 </section>
 
 <section id="profilePage" class="page">
  <h2 class="section-title">الملف الشخصي</h2>
  <div class="panel">
-  <div style="font-size:38px">👤</div>
+  <div class="profile-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></div>
   <h3 id="profileRole">زائر أبشرنا</h3>
   <p class="muted">حساب تجريبي محلي، لا يرتبط بأي حساب حكومي.</p>
   <button class="secondary full" onclick="changeRole()">تغيير نوع المستخدم</button>
+  <button class="full" onclick="logoutAccount()">تسجيل الخروج</button>
  </div>
  <h3 class="section-title">عن أبشرنا</h3>
  <div class="panel">
@@ -153,10 +197,10 @@ footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
 </main>
 
 <nav class="bottom">
- <button class="nav active" data-page="home" onclick="navigate('home',this)"><span>🏠</span>الرئيسية</button>
- <button class="nav" data-page="servicesPage" onclick="navigate('servicesPage',this)"><span>▦</span>الخدمات</button>
- <button class="nav" data-page="notificationsPage" onclick="navigate('notificationsPage',this)"><span>🔔</span>الإشعارات</button>
- <button class="nav" data-page="profilePage" onclick="navigate('profilePage',this)"><span>👤</span>حسابي</button>
+ <button class="nav active" data-page="home" onclick="navigate('home',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</button>
+ <button class="nav" data-page="servicesPage" onclick="navigate('servicesPage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>الخدمات</button>
+ <button class="nav" data-page="notificationsPage" onclick="navigate('notificationsPage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>الإشعارات</button>
+ <button class="nav" data-page="profilePage" onclick="navigate('profilePage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></span>حسابي</button>
 </nav>
 
 <script>
@@ -220,6 +264,13 @@ function navigate(id,btn){
 
 function chooseRole(role){
  currentRole=role;
+ if(activeUsername){
+  const accounts=accountStore();
+  if(accounts[activeUsername]){
+   accounts[activeUsername].role=role;
+   localStorage.setItem('abshernaAccounts',JSON.stringify(accounts));
+  }
+ }
  document.getElementById('welcome').textContent='أهلاً بك: '+role;
  document.getElementById('profileRole').textContent=role;
  navigate('servicesPage',document.querySelector('[data-page="servicesPage"]'));
@@ -235,7 +286,7 @@ function openService(s){
   navigate('identityPage',null);
   return;
  }
- document.getElementById('detailIcon').textContent=s.icon;
+ document.getElementById('detailIcon').innerHTML=icons[s.icon] || icons.building;
  document.getElementById('detailTitle').textContent=s.name;
  document.getElementById('detailDescription').textContent=s.desc;
  document.getElementById('demoResult').textContent='';
@@ -275,6 +326,94 @@ function clearPhoto(){
  const img=document.getElementById('photoPreview');
  img.removeAttribute('src');
  img.style.display='none';
+}
+
+
+let loginMode = 'register';
+let activeUsername = '';
+
+function toggleLoginMode(){
+ loginMode = loginMode === 'register' ? 'login' : 'register';
+ document.getElementById('loginTitle').textContent = loginMode === 'register' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+ document.getElementById('loginDescription').textContent = loginMode === 'register' ? 'اختر اسم مستخدم وكلمة مرور' : 'أدخل بيانات حسابك';
+ document.getElementById('loginSubmit').textContent = loginMode === 'register' ? 'إنشاء حساب' : 'دخول';
+ document.getElementById('loginSwitch').textContent = loginMode === 'register' ? 'لدي حساب بالفعل — تسجيل الدخول' : 'مستخدم جديد — إنشاء حساب';
+ document.getElementById('loginError').textContent = '';
+}
+
+function accountStore(){
+ return JSON.parse(localStorage.getItem('abshernaAccounts') || '{}');
+}
+
+function makeSalt(){
+ const bytes = crypto.getRandomValues(new Uint8Array(16));
+ return Array.from(bytes).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+async function passwordHash(password,salt){
+ const enc = new TextEncoder();
+ const key = await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+ const bits = await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:210000,hash:'SHA-256'},key,256);
+ return Array.from(new Uint8Array(bits)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+async function handleLogin(){
+ const username = document.getElementById('loginUsername').value.trim();
+ const password = document.getElementById('loginPassword').value;
+ const error = document.getElementById('loginError');
+ error.textContent = '';
+
+ if(!/^[\u0600-\u06FFa-zA-Z0-9_]{3,20}$/.test(username)){
+  error.textContent = 'اسم المستخدم يجب أن يكون من 3 إلى 20 حرفاً أو رقماً.';
+  return;
+ }
+ if(password.length < 8){
+  error.textContent = 'كلمة المرور يجب ألا تقل عن 8 أحرف.';
+  return;
+ }
+
+ try{
+  const accounts = accountStore();
+  if(loginMode === 'register'){
+   if(accounts[username]){
+    error.textContent = 'اسم المستخدم مستخدم بالفعل.';
+    return;
+   }
+   const salt = makeSalt();
+   const hash = await passwordHash(password,salt);
+   accounts[username] = {salt,hash,role:'غير محدد',createdAt:Date.now()};
+   localStorage.setItem('abshernaAccounts',JSON.stringify(accounts));
+  }else{
+   const account = accounts[username];
+   if(!account){
+    error.textContent = 'الحساب غير موجود.';
+    return;
+   }
+   const hash = await passwordHash(password,account.salt);
+   if(hash !== account.hash){
+    error.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+    return;
+   }
+  }
+  activeUsername = username;
+  currentRole = accounts[username].role || 'غير محدد';
+  document.getElementById('profileRole').textContent = currentRole;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.body.classList.remove('locked');
+  document.getElementById('loginPassword').value = '';
+ }catch(e){
+  error.textContent = 'تعذر تشغيل التشفير. افتح التطبيق في بيئة آمنة.';
+ }
+}
+
+function logoutAccount(){
+ activeUsername = '';
+ document.getElementById('loginUsername').value = '';
+ document.getElementById('loginPassword').value = '';
+ document.getElementById('loginScreen').style.display = 'flex';
+ document.body.classList.add('locked');
+ loginMode = 'login';
+ toggleLoginMode();
 }
 
 renderServices('serviceGrid',services.slice(0,6));

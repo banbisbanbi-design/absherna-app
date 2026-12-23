@@ -1,9 +1,10 @@
-const CACHE_NAME = "absherna-ios-v1";
+const CACHE_NAME = "absherna-ios-v2";
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./images/absherna-logo.png"
+  "./images/absherna-logo.png",
+  "./images/absher-logo.png"
 ];
 
 self.addEventListener("install", event => {
@@ -14,7 +15,13 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", event => {

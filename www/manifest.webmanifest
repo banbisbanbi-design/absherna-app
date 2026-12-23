@@ -1,0 +1,19 @@
+{
+  "name": "أبشرنا",
+  "short_name": "أبشرنا",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#087b52",
+  "icons": [
+    {
+      "src": "images/absherna-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -103,7 +103,13 @@ footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
 body.locked{padding-bottom:0}
 
 </style>
-</head>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أبشرنا">
+<link rel="apple-touch-icon" href="images/absherna-logo.png">
+\n</head>
 <body>
 
 <div id="loginScreen" class="login-screen">
@@ -419,5 +425,14 @@ function logoutAccount(){
 renderServices('serviceGrid',services.slice(0,6));
 renderServices('allGrid',services);
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+
 </body>
 </html>

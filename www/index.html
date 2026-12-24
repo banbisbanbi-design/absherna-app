@@ -102,6 +102,59 @@ footer{text-align:center;color:#89968f;font-size:11px;padding:20px}
 .login-error{color:#b42318!important;min-height:20px}
 body.locked{padding-bottom:0}
 
+
+/* بطاقة هوية مقيم التجريبية */
+.iqama-card{
+ background:linear-gradient(145deg,#eee2b5 0%,#c9b66f 38%,#a18b49 70%,#e7d9a5 100%);
+ border:3px double #76632f;
+ border-radius:22px;
+ padding:28px 18px;
+ margin:22px 0;
+ text-align:center;
+ color:#403719;
+ box-shadow:0 8px 22px #5d4b201f,inset 0 0 0 5px #ffffff35;
+ cursor:pointer;
+ position:relative;
+ overflow:hidden;
+}
+.iqama-card:before,.iqama-card:after{
+ content:"";
+ position:absolute;
+ width:110px;
+ height:110px;
+ border:1px solid #806d36;
+ border-radius:50%;
+ opacity:.25;
+}
+.iqama-card:before{top:-65px;right:-45px}
+.iqama-card:after{bottom:-65px;left:-45px}
+.iqama-card .ornament{
+ font-size:45px;
+ line-height:1.5;
+ margin:4px auto 14px;
+ color:#66552b;
+ text-shadow:0 2px 2px #fff8;
+}
+.iqama-card h2{
+ font-size:25px;
+ margin:10px 0;
+ color:#403719;
+}
+.iqama-card p{
+ font-size:14px;
+ margin:9px 0;
+ color:#514626;
+}
+.iqama-stamp{
+ display:inline-block;
+ border:1px dashed #66572e;
+ border-radius:9px;
+ padding:7px 14px;
+ font-size:12px;
+ margin-top:12px;
+ background:#fff4;
+ position:relative;
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -173,6 +226,19 @@ body.locked{padding-bottom:0}
   <p class="muted">هذه خدمة تجريبية ضمن تطبيق أبشرنا المستقل. لا تمثل معاملة حكومية ولا تنفذ طلباً رسمياً.</p>
   <button class="full" onclick="showDemoMessage()">بدء الخدمة التجريبية</button>
   <p id="demoResult" class="muted"></p>
+ </div>
+</section>
+
+
+<section id="iqamaPage" class="page">
+ <button class="secondary" onclick="goBack()">← رجوع</button>
+ <h2 class="section-title">خدمات الهوية الوطنية</h2>
+ <p class="muted">اختر البطاقة لفتح المعاينة التجريبية.</p>
+ <div class="iqama-card" onclick="openIqamaPreview()">
+  <div class="ornament">♜　✥　♜</div>
+  <h2>هوية مقيم</h2>
+  <p>بطاقة خدمة تجريبية من أبشرنا</p>
+  <div class="iqama-stamp">نموذج تجريبي — غير رسمي</div>
  </div>
 </section>
 
@@ -295,9 +361,14 @@ function changeRole(){
 }
 
 function openService(s){
- if(s.name==='الهوية الوطنية'||s.name==='هوية مقيم'){
+ if(s.name==='الهوية الوطنية'){
   previousPage='servicesPage';
   navigate('identityPage',null);
+  return;
+ }
+ if(s.name==='هوية مقيم'){
+  previousPage='servicesPage';
+  navigate('iqamaPage',null);
   return;
  }
  document.getElementById('detailIcon').innerHTML=icons[s.icon] || icons.building;
@@ -306,6 +377,12 @@ function openService(s){
  document.getElementById('demoResult').textContent='';
  previousPage=document.querySelector('.page.active').id;
  navigate('detailPage',null);
+}
+
+
+function openIqamaPreview(){
+ previousPage='iqamaPage';
+ navigate('identityPage',null);
 }
 
 function goBack(){

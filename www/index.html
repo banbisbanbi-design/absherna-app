@@ -157,6 +157,13 @@ body.locked{padding-bottom:0}
  <div class="grid" id="allGrid"></div>
 </section>
 
+<section id="myCardPage" class="page">
+ <h2 class="section-title">بطاقتي</h2>
+ <p class="muted">جميع الخدمات المتاحة في أبشرنا.</p>
+ <input class="search" placeholder="ابحث عن خدمة..." oninput="searchServices(this.value)">
+ <div class="grid" id="cardGrid"></div>
+</section>
+
 <section id="detailPage" class="page">
  <button class="secondary" onclick="goBack()">← رجوع</button>
  <div class="detail">
@@ -205,6 +212,7 @@ body.locked{padding-bottom:0}
 <nav class="bottom">
  <button class="nav active" data-page="home" onclick="navigate('home',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</button>
  <button class="nav" data-page="servicesPage" onclick="navigate('servicesPage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>الخدمات</button>
+ <button class="nav" data-page="myCardPage" onclick="navigate('myCardPage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h5"/></svg></span>بطاقتي</button>
  <button class="nav" data-page="notificationsPage" onclick="navigate('notificationsPage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>الإشعارات</button>
  <button class="nav" data-page="profilePage" onclick="navigate('profilePage',this)"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></span>حسابي</button>
 </nav>
@@ -312,6 +320,7 @@ function searchServices(value){
  const filtered=services.filter(s=>s.name.includes(value.trim())||s.desc.includes(value.trim()));
  renderServices('serviceGrid',filtered);
  renderServices('allGrid',filtered);
+ renderServices('cardGrid',filtered);
 }
 
 function showPhoto(event){
@@ -424,6 +433,7 @@ function logoutAccount(){
 
 renderServices('serviceGrid',services.slice(0,6));
 renderServices('allGrid',services);
+renderServices('cardGrid',services);
 </script>
 
 <script>
